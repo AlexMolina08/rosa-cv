@@ -222,6 +222,12 @@
             display: none;
         }
 
+        .contact-link {
+            color: inherit;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
         .editor-panel {
             position: fixed;
             inset: auto 1rem calc(4.75rem + env(safe-area-inset-bottom, 0px)) 1rem;
@@ -493,6 +499,8 @@
     <div id="add-menu" class="add-menu no-print" hidden>
         <button type="button" onclick="toggleEditMode()">Editar textos</button>
         <button type="button" onclick="openPanel('experience')">Añadir experiencia</button>
+        <button type="button" onclick="openPanel('education')">Añadir formación</button>
+        <button type="button" onclick="openPanel('skill')">Añadir aptitud</button>
         <button type="button" onclick="openPanel('section')">Añadir otra sección</button>
         <button type="button" onclick="pickPhoto()">Cambiar foto</button>
         <button type="button" onclick="printCv()">Guardar PDF</button>
@@ -529,6 +537,32 @@
             </label>
             <label>Contenido, una línea por punto
                 <textarea name="items" placeholder="Inglés básico&#10;Carnet de conducir B" required></textarea>
+            </label>
+            <div class="editor-actions">
+                <button class="secondary" type="button" onclick="closePanel()">Cancelar</button>
+                <button class="primary" type="submit">Añadir</button>
+            </div>
+        </form>
+
+        <form id="education-form" hidden>
+            <label>Centro o institución
+                <input name="school" placeholder="Centro de formación" required>
+            </label>
+            <label>Lugar y fecha
+                <input name="date" placeholder="Granada | 01/2026" required>
+            </label>
+            <label>Título o descripción
+                <textarea name="details" placeholder="Curso de atención al cliente&#10;Certificado profesional" required></textarea>
+            </label>
+            <div class="editor-actions">
+                <button class="secondary" type="button" onclick="closePanel()">Cancelar</button>
+                <button class="primary" type="submit">Añadir</button>
+            </div>
+        </form>
+
+        <form id="skill-form" hidden>
+            <label>Aptitud
+                <input name="skill" placeholder="Resolución de incidencias" required>
             </label>
             <div class="editor-actions">
                 <button class="secondary" type="button" onclick="closePanel()">Cancelar</button>
@@ -582,7 +616,7 @@
                                   <path fill-rule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clip-rule="evenodd" />
                                 </svg>
                             </div>
-                            <span class="leading-tight mt-0.5">682752959</span>
+                            <a class="contact-link leading-tight mt-0.5" href="tel:+34682752959">+34 682 752 959</a>
                         </div>
                         
                         <!-- Email -->
@@ -590,7 +624,7 @@
                             <div class="bg-cvdark text-white p-1 rounded min-w-[20px] flex justify-center mt-0.5">
                                 <span class="font-bold leading-none text-[10px]">@</span>
                             </div>
-                            <span class="leading-tight mt-0.5 break-all">castellanoalvarezrosa<br>@gmail.com</span>
+                            <a class="contact-link leading-tight mt-0.5" href="mailto:castellanoalvarezrosa@gmail.com">castellanoalvarezrosa@gmail.com</a>
                         </div>
                     </div>
                 </div>
@@ -600,7 +634,7 @@
                 <!-- APTITUDES -->
                 <div>
                     <h2 class="text-[0.85rem] text-cvdark font-medium tracking-wide mb-4">APTITUDES</h2>
-                    <ul class="list-disc list-inside text-[0.75rem] space-y-2.5 marker:text-gray-400">
+                    <ul id="skills-list" class="list-disc list-inside text-[0.75rem] space-y-2.5 marker:text-gray-400">
                         <li>Adaptabilidad</li>
                         <li>Atención al cliente</li>
                         <li>Planificación y organización</li>
@@ -636,7 +670,7 @@
             <div class="mb-8">
                 <h2 class="text-[0.9rem] text-cvdark font-medium tracking-wide mb-4">FORMACIÓN</h2>
                 
-                <div class="space-y-4">
+                <div id="education-list" class="space-y-4">
                     <div class="text-[0.8rem]">
                         <p class="mb-1"><span class="italic font-medium text-cvdark">Sagrada Familia</span>, Andújar | 01/1986</p>
                         <p>Título de Formación Profesional Superior.<br>Administrativo y comercial</p>
@@ -714,8 +748,11 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             loadSavedState();
+            normalizeCvPage();
             document.getElementById('experience-form').addEventListener('submit', addExperience);
             document.getElementById('section-form').addEventListener('submit', addSection);
+            document.getElementById('education-form').addEventListener('submit', addEducation);
+            document.getElementById('skill-form').addEventListener('submit', addSkill);
             document.getElementById('photo-input').addEventListener('change', handlePhotoUpload);
             document.querySelector('.page-a4').addEventListener('input', queueAutosave);
             document.addEventListener('paste', pastePlainText);
@@ -765,11 +802,20 @@
             const panel = document.getElementById('editor-panel');
             const experienceForm = document.getElementById('experience-form');
             const sectionForm = document.getElementById('section-form');
+            const educationForm = document.getElementById('education-form');
+            const skillForm = document.getElementById('skill-form');
             const title = document.getElementById('panel-title');
 
             experienceForm.hidden = type !== 'experience';
             sectionForm.hidden = type !== 'section';
-            title.textContent = type === 'experience' ? 'Añadir experiencia' : 'Añadir sección';
+            educationForm.hidden = type !== 'education';
+            skillForm.hidden = type !== 'skill';
+            title.textContent = {
+                experience: 'Añadir experiencia',
+                section: 'Añadir sección',
+                education: 'Añadir formación',
+                skill: 'Añadir aptitud'
+            }[type];
             panel.hidden = false;
 
             const firstInput = panel.querySelector('form:not([hidden]) input');
@@ -838,6 +884,50 @@
             saveChanges('Sección añadida');
         }
 
+        function addEducation(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const data = new FormData(form);
+            const school = cleanText(data.get('school'));
+            const date = cleanText(data.get('date'));
+            const details = splitLines(data.get('details'));
+            const item = document.createElement('div');
+            item.className = 'text-[0.8rem]';
+            item.innerHTML = `
+                <p class="mb-1"><span class="italic font-medium text-cvdark">${escapeHtml(school)}</span>, ${escapeHtml(date)}</p>
+                <p>${details.map((line) => escapeHtml(line)).join('<br>')}</p>
+            `;
+
+            document.getElementById('education-list').appendChild(item);
+            form.reset();
+            closePanel();
+            setEditableState(document.body.classList.contains('edit-mode'));
+            saveChanges('Formación añadida');
+        }
+
+        function addSkill(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const data = new FormData(form);
+            const skill = cleanText(data.get('skill'));
+            const item = document.createElement('li');
+            item.textContent = skill;
+
+            document.getElementById('skills-list').appendChild(item);
+            form.reset();
+            closePanel();
+            setEditableState(document.body.classList.contains('edit-mode'));
+            saveChanges('Aptitud añadida');
+        }
+
         function handlePhotoUpload(event) {
             const file = event.currentTarget.files[0];
             if (!file) {
@@ -904,6 +994,57 @@
             const currentElement = document.querySelector('.page-a4');
             if (savedElement && currentElement) {
                 currentElement.replaceWith(savedElement);
+            }
+        }
+
+        function normalizeCvPage() {
+            if (!document.getElementById('skills-list')) {
+                const aptitudesTitle = findHeading('APTITUDES');
+                const skillsList = aptitudesTitle?.parentElement?.querySelector('ul');
+                if (skillsList) {
+                    skillsList.id = 'skills-list';
+                }
+            }
+
+            if (!document.getElementById('education-list')) {
+                const educationTitle = findHeading('FORMACIÓN');
+                const educationList = educationTitle?.parentElement?.querySelector('.space-y-4');
+                if (educationList) {
+                    educationList.id = 'education-list';
+                }
+            }
+
+            if (!document.getElementById('experience-list')) {
+                const experienceTitle = findHeading('EXPERIENCIA');
+                const experienceList = experienceTitle?.parentElement?.querySelector('.space-y-6');
+                if (experienceList) {
+                    experienceList.id = 'experience-list';
+                }
+            }
+
+            normalizeContactLinks();
+        }
+
+        function findHeading(text) {
+            return Array.from(document.querySelectorAll('.page-a4 h2'))
+                .find((heading) => heading.textContent.trim().toUpperCase() === text);
+        }
+
+        function normalizeContactLinks() {
+            if (!document.querySelector('.page-a4 a[href^="tel:"]')) {
+                const phoneNode = Array.from(document.querySelectorAll('.page-a4 .leading-tight'))
+                    .find((element) => element.textContent.replace(/\s/g, '').includes('682752959'));
+                if (phoneNode) {
+                    phoneNode.outerHTML = '<a class="contact-link leading-tight mt-0.5" href="tel:+34682752959">+34 682 752 959</a>';
+                }
+            }
+
+            if (!document.querySelector('.page-a4 a[href^="mailto:"]')) {
+                const emailNode = Array.from(document.querySelectorAll('.page-a4 .leading-tight, .page-a4 .break-all'))
+                    .find((element) => element.textContent.replace(/\s/g, '') === 'castellanoalvarezrosa@gmail.com');
+                if (emailNode) {
+                    emailNode.outerHTML = '<a class="contact-link leading-tight mt-0.5" href="mailto:castellanoalvarezrosa@gmail.com">castellanoalvarezrosa@gmail.com</a>';
+                }
             }
         }
 
