@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Rosa Castellano Álvarez</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Roboto y Roboto Condensed para replicar el estilo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            dark: '#967d53',
+                            light: '#bea77e'
+                        },
+                        cvdark: '#333333',
+                        cvgray: '#666666'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #e5e7eb; /* Fondo del "escritorio" */
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        h1,
+        h2,
+        p,
+        ul {
+            margin: 0;
+        }
+
+        ul {
+            padding-left: 0;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        /* Contenedor A4 */
+        .page-a4 {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 2rem auto;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+        }
+
+        /* Bloque dorado con división diagonal */
+        .golden-block {
+            background: linear-gradient(to bottom right, #967d53 50%, #bea77e 50%);
+        }
+
+        .export-toolbar {
+            width: 210mm;
+            margin: 1rem auto -1rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .fixed { position: fixed; }
+        .absolute { position: absolute; }
+        .relative { position: relative; }
+        .inset-0 { inset: 0; }
+        .bottom-8 { bottom: 2rem; }
+        .right-8 { right: 2rem; }
+        .z-50 { z-index: 50; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .items-end { align-items: flex-end; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .w-full { width: 100%; }
+        .w-3 { width: 0.75rem; }
+        .h-3 { height: 0.75rem; }
+        .w-\[32\%\] { width: 32%; }
+        .w-\[68\%\] { width: 68%; }
+        .w-\[60\%\] { width: 60%; }
+        .h-\[60\%\] { height: 60%; }
+        .min-w-\[20px\] { min-width: 20px; }
+        .aspect-square { aspect-ratio: 1 / 1; }
+        .p-1 { padding: 0.25rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .pt-14 { padding-top: 3rem; }
+        .pr-12 { padding-right: 3rem; }
+        .pr-6 { padding-right: 1.5rem; }
+        .pr-2 { padding-right: 0.5rem; }
+        .pb-12 { padding-bottom: 2rem; }
+        .pl-10 { padding-left: 2.5rem; }
+        .pl-6 { padding-left: 1.5rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 1.5rem; }
+        .mb-10 { margin-bottom: 2rem; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .ml-1 { margin-left: 0.25rem; }
+        .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.1rem; }
+        .rounded { border-radius: 0.25rem; }
+        .border { border-width: 1px; border-style: solid; }
+        .border-t { border-top-width: 1px; border-top-style: solid; }
+        .border-white { border-color: #fff; }
+        .border-cvdark { border-color: #333; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .bg-white { background-color: #fff; }
+        .bg-cvdark { background-color: #333; }
+        .bg-gold-dark { background-color: #967d53; }
+        .text-white { color: #fff; }
+        .text-cvdark { color: #333; }
+        .text-cvgray { color: #666; }
+        .text-gray-400 { color: #9ca3af; }
+        .font-sans { font-family: Roboto, Arial, sans-serif; }
+        .font-light { font-weight: 300; }
+        .font-medium { font-weight: 500; }
+        .font-bold { font-weight: 700; }
+        .italic { font-style: italic; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[0\.75rem\] { font-size: 0.75rem; }
+        .text-\[0\.8rem\] { font-size: 0.8rem; }
+        .text-\[0\.85rem\] { font-size: 0.85rem; }
+        .text-\[0\.9rem\] { font-size: 0.9rem; }
+        .text-\[2\.5rem\] { font-size: 2.5rem; }
+        .text-\[2\.75rem\] { font-size: 2.75rem; }
+        .leading-none { line-height: 1; }
+        .leading-tight { line-height: 1.25; }
+        .leading-relaxed { line-height: 1.625; }
+        .leading-\[1\.1\] { line-height: 1.1; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .text-justify { text-align: justify; }
+        .break-all { word-break: break-all; }
+        .list-disc { list-style-type: disc; }
+        .list-inside { list-style-position: inside; }
+        .marker\:text-gray-400::marker { color: #9ca3af; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); }
+        .transition-all { transition-property: all; transition-duration: 150ms; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+        .transform { transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate, 0)); }
+        .-translate-x-3 { --tw-translate-x: -0.75rem; }
+        .translate-x-3 { --tw-translate-x: 0.75rem; }
+        .-translate-y-3 { --tw-translate-y: -0.75rem; }
+        .translate-y-3 { --tw-translate-y: 0.75rem; }
+        .rotate-45 { --tw-rotate: 45deg; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0)) rotate(var(--tw-rotate)); }
+        .hover\:bg-black:hover { background-color: #000; }
+        .hover\:bg-gray-100:hover { background-color: #f3f4f6; }
+        .hover\:bg-\[\#7d6846\]:hover { background-color: #7d6846; }
+
+        .edit-mode .page-a4 [contenteditable="true"] {
+            outline: 1px dashed rgba(150, 125, 83, 0.45);
+            outline-offset: 2px;
+        }
+
+        @media screen and (max-width: 900px) {
+            body {
+                background: #f4f1eb;
+            }
+
+            .export-toolbar {
+                width: calc(100% - 1rem);
+                margin: 0.5rem auto;
+                justify-content: stretch;
+                position: sticky;
+                top: 0.5rem;
+                z-index: 20;
+            }
+
+            .export-toolbar button {
+                flex: 1 1 100%;
+                justify-content: center;
+                min-height: 44px;
+            }
+
+            .page-a4 {
+                width: min(100% - 1rem, 680px);
+                min-height: 0;
+                margin: 0.5rem auto 1.25rem;
+                display: block;
+                overflow: hidden;
+                border-radius: 0.5rem;
+                box-shadow: 0 18px 45px rgba(51, 51, 51, 0.18);
+            }
+
+            .page-a4 > .w-\[32\%\],
+            .page-a4 > .w-\[68\%\] {
+                width: 100%;
+            }
+
+            .page-a4 > .w-\[32\%\] {
+                padding-right: 0;
+            }
+
+            .golden-block {
+                aspect-ratio: auto;
+                height: 44vw;
+                max-height: 220px;
+                margin-bottom: 1.5rem;
+            }
+
+            .page-a4 > .w-\[32\%\] > .pl-10 {
+                padding: 0 1.35rem 1.35rem;
+            }
+
+            .page-a4 > .w-\[68\%\] {
+                padding: 0 1.35rem 1.6rem;
+            }
+
+            .text-\[2\.75rem\] {
+                font-size: clamp(2.15rem, 12vw, 3rem);
+            }
+
+            .text-\[0\.8rem\],
+            .text-\[0\.75rem\],
+            .text-xs {
+                font-size: 0.96rem;
+                line-height: 1.55;
+            }
+
+            .text-\[0\.85rem\],
+            .text-\[0\.9rem\] {
+                font-size: 0.98rem;
+            }
+
+            .text-justify {
+                text-align: left;
+            }
+
+            .list-inside {
+                list-style-position: outside;
+                padding-left: 1.1rem;
+            }
+
+            .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 1.35rem;
+            }
+        }
+
+        /* Estilos específicos para PDF/Impresión */
+        @media print {
+            html {
+                font-size: 14px;
+            }
+
+            body {
+                background-color: white;
+                margin: 0;
+                padding: 0;
+                width: 210mm;
+                min-height: 297mm;
+            }
+            .page-a4 {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                box-shadow: none;
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+            .no-print {
+                display: none !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-cvgray">
+
+    <!-- Botón de Exportación -->
+    <div class="no-print export-toolbar">
+        <button onclick="window.print()" class="bg-cvdark hover:bg-black text-white font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            PDF limpio
+        </button>
+        <button onclick="downloadEditableHtml()" class="bg-gold-dark hover:bg-[#7d6846] text-white font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            HTML editable exacto
+        </button>
+        <button id="edit-toggle" onclick="toggleEditMode()" class="bg-white hover:bg-gray-100 text-cvdark font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"></path>
+            </svg>
+            Editar aquí
+        </button>
+    </div>
+
+    <!-- Documento A4 -->
+    <div class="page-a4">
+        
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="w-[32%] pr-6 flex flex-col">
+            
+            <!-- Bloque Dorado Superior -->
+            <div class="golden-block w-full aspect-square relative flex items-center justify-center mb-10">
+                <!-- Rombo Blanco -->
+                <div class="absolute w-[60%] h-[60%] border border-white rotate-45"></div>
+                <!-- Letras -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-white font-light text-[2.5rem] transform -translate-x-3 -translate-y-3">R</span>
+                    <span class="text-white font-light text-[2.5rem] transform translate-x-3 translate-y-3">C</span>
+                </div>
+            </div>
+
+            <!-- Contenido Columna Izquierda (Padding para alinear) -->
+            <div class="pl-10 pr-2">
+                
+                <!-- CONTACTO -->
+                <div class="mb-8">
+                    <h2 class="text-[0.85rem] text-cvdark font-medium tracking-wide mb-4">CONTACTO</h2>
+                    
+                    <div class="space-y-4 text-xs">
+                        <!-- Ubicación -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-cvdark text-white p-1 rounded min-w-[20px] flex justify-center mt-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3">
+                                  <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.724 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="leading-tight mt-0.5">Granada 18014</span>
+                        </div>
+                        
+                        <!-- Teléfono -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-cvdark text-white p-1 rounded min-w-[20px] flex justify-center mt-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3 h-3">
+                                  <path fill-rule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <span class="leading-tight mt-0.5">682752959</span>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-cvdark text-white p-1 rounded min-w-[20px] flex justify-center mt-0.5">
+                                <span class="font-bold leading-none text-[10px]">@</span>
+                            </div>
+                            <span class="leading-tight mt-0.5 break-all">castellanoalvarezrosa<br>@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-300 w-full mb-8"></div>
+
+                <!-- APTITUDES -->
+                <div>
+                    <h2 class="text-[0.85rem] text-cvdark font-medium tracking-wide mb-4">APTITUDES</h2>
+                    <ul class="list-disc list-inside text-[0.75rem] space-y-2.5 marker:text-gray-400">
+                        <li>Adaptabilidad</li>
+                        <li>Atención al cliente</li>
+                        <li>Planificación y organización</li>
+                        <li>Responsabilidad y discreción</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Compromiso y motivación</li>
+                        <li>Trato amable y respetuoso</li>
+                        <li>Adaptación a distintas tareas</li>
+                        <li>Capacidades organizativas</li>
+                        <li>Perfil proactivo y dinámico</li>
+                        <li>Comunicación efectiva</li>
+                        <li>Control de visitas y registros</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="w-[68%] pt-14 pr-12 pl-6 pb-12">
+            
+            <!-- Cabecera y Perfil -->
+            <div class="mb-10">
+                <h1 class="text-[2.75rem] font-medium text-cvdark leading-[1.1] mb-6">
+                    Rosa Castellano<br>Álvarez
+                </h1>
+                <div class="border-t border-cvdark w-full mb-4"></div>
+                <p class="text-[0.8rem] text-justify leading-relaxed">
+                    Profesional con una excelente capacidad de organización y amplia experiencia profesional. Me caracterizo por ser una persona muy trabajadora, y por ofrecer una buena atención al cliente, incluyendo la solución de posibles incidencias. En busca de una nueva oportunidad laboral con la que desarrollar mi carrera.
+                </p>
+            </div>
+
+            <!-- FORMACIÓN -->
+            <div class="mb-8">
+                <h2 class="text-[0.9rem] text-cvdark font-medium tracking-wide mb-4">FORMACIÓN</h2>
+                
+                <div class="space-y-4">
+                    <div class="text-[0.8rem]">
+                        <p class="mb-1"><span class="italic font-medium text-cvdark">Sagrada Familia</span>, Andújar | 01/1986</p>
+                        <p>Título de Formación Profesional Superior.<br>Administrativo y comercial</p>
+                    </div>
+                    <div class="text-[0.8rem]">
+                        <p class="mb-1"><span class="italic font-medium text-cvdark">Colegio Cristo Rey</span>, Andújar | 01/1983</p>
+                        <p>Título de E.G.B.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-300 w-full mb-6"></div>
+
+            <!-- EXPERIENCIA -->
+            <div>
+                <h2 class="text-[0.9rem] text-cvdark font-medium tracking-wide mb-4">EXPERIENCIA</h2>
+                
+                <div class="space-y-6">
+                    <!-- Tribeca -->
+                    <div class="text-[0.8rem]">
+                        <p class="mb-1"><span class="italic font-medium text-cvdark">Tribeca Turística, S.L.</span> - Conserje de noche</p>
+                        <p class="text-gray-400 mb-2">Granada, GRANADA | 12/2025 - Actual</p>
+                        <ul class="list-disc list-inside space-y-1 ml-1 marker:text-gray-400 leading-relaxed">
+                            <li>Gestión del mantenimiento de espacios y la limpieza de zonas comunes.</li>
+                            <li>Gestión de la limpieza y orden en zonas comunes y exteriores.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Despacho -->
+                    <div class="text-[0.8rem]">
+                        <p class="mb-1"><span class="italic font-medium text-cvdark">Despacho de procuradores Montenegro-Iglesias</span> - Administrativa</p>
+                        <p class="text-gray-400 mb-2">02/1988 - 03/2020</p>
+                        <ul class="list-disc list-inside space-y-1 ml-1 marker:text-gray-400 leading-relaxed">
+                            <li>Realización de control documental y de procesos administrativos.</li>
+                            <li>Clasificación de documentación y actualización periódica del archivo.</li>
+                            <li>Cumplimiento de procedimientos de facturación y cobros a clientes.</li>
+                            <li>Atención a clientes de manera amable y profesional por teléfono, correo electrónico o en persona.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Salgado -->
+                    <div class="text-[0.8rem]">
+                        <p><span class="italic font-medium text-cvdark">Salgado y compañía, S.A.</span> - Operaria de envasado en almacén</p>
+                        <p class="text-gray-400">06/1987 - 08/1987</p>
+                    </div>
+
+                    <!-- KOIPE -->
+                    <div class="text-[0.8rem]">
+                        <p class="mb-1"><span class="italic font-medium text-cvdark">KOIPE, S.A.</span> - Operaria de envasado en fábrica</p>
+                        <p class="text-gray-400 mb-2">11/1985 - 04/1986</p>
+                        <ul class="list-disc list-inside space-y-1 ml-1 marker:text-gray-400 leading-relaxed">
+                            <li>Embolsado y envasado manual de los artículos en la línea de producción asignada.</li>
+                            <li>Etiquetado de productos de acuerdo a los procedimientos establecidos.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Pedro Jurado -->
+                    <div class="text-[0.8rem]">
+                        <p><span class="italic font-medium text-cvdark">Pedro Jurado Fernández</span> - Operaria de envasado en fábrica</p>
+                        <p class="text-gray-400">10/1985 - 11/1985</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Línea final decorativa (igual a la imagen) -->
+            <div class="border-t border-gray-300 w-full mt-6 mb-2"></div>
+
+        </div>
+    </div>
+
+    <script>
+        const editableSelector = '.page-a4 h1, .page-a4 h2, .page-a4 p, .page-a4 li';
+
+        function setEditableState(enabled) {
+            document.body.classList.toggle('edit-mode', enabled);
+            document.querySelectorAll(editableSelector).forEach((element) => {
+                element.setAttribute('contenteditable', String(enabled));
+            });
+            document.getElementById('edit-toggle').lastChild.textContent = enabled ? ' Terminar edición' : ' Editar aquí';
+        }
+
+        function toggleEditMode() {
+            setEditableState(!document.body.classList.contains('edit-mode'));
+        }
+
+        function downloadEditableHtml() {
+            const clone = document.documentElement.cloneNode(true);
+            clone.querySelectorAll('.no-print').forEach((element) => element.remove());
+            clone.querySelectorAll('[contenteditable]').forEach((element) => element.removeAttribute('contenteditable'));
+            clone.querySelector('body')?.classList.remove('edit-mode');
+            clone.querySelectorAll('script').forEach((script) => {
+                if (script.textContent.includes('downloadEditableHtml')) {
+                    script.remove();
+                }
+            });
+
+            const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'cv_rosa_editable.html';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
