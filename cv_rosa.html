@@ -187,6 +187,128 @@
             outline-offset: 2px;
         }
 
+        .golden-block.has-photo {
+            background: #333;
+            overflow: hidden;
+        }
+
+        .cv-photo {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+
+        .golden-block.has-photo .cv-photo {
+            display: block;
+        }
+
+        .golden-block.has-photo .monogram {
+            display: none;
+        }
+
+        .editor-panel {
+            position: fixed;
+            inset: auto 1rem 1rem 1rem;
+            z-index: 60;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            background: #fff;
+            box-shadow: 0 24px 80px rgba(51, 51, 51, 0.28);
+        }
+
+        .editor-panel[hidden] {
+            display: none;
+        }
+
+        .editor-panel h3 {
+            margin: 0 0 0.75rem;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .editor-panel label {
+            display: block;
+            margin-bottom: 0.65rem;
+            color: #333;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .editor-panel input,
+        .editor-panel textarea {
+            width: 100%;
+            margin-top: 0.25rem;
+            padding: 0.7rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.45rem;
+            color: #333;
+            font: inherit;
+        }
+
+        .editor-panel textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 0.65rem;
+            justify-content: flex-end;
+            margin-top: 0.85rem;
+        }
+
+        .editor-actions button {
+            min-height: 42px;
+            padding: 0.65rem 0.9rem;
+            border: 0;
+            border-radius: 0.45rem;
+            font-weight: 700;
+        }
+
+        .editor-actions .primary {
+            background: #333;
+            color: #fff;
+        }
+
+        .editor-actions .secondary {
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 1rem;
+            z-index: 70;
+            transform: translateX(-50%);
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            background: #333;
+            color: #fff;
+            font-size: 0.85rem;
+            box-shadow: 0 14px 40px rgba(51, 51, 51, 0.28);
+        }
+
+        .toast[hidden] {
+            display: none;
+        }
+
+        .custom-sections {
+            margin-top: 1.5rem;
+        }
+
+        #experience-list > div,
+        .custom-section {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
         @media screen and (max-width: 900px) {
             body {
                 background: #f4f1eb;
@@ -205,6 +327,8 @@
                 flex: 1 1 100%;
                 justify-content: center;
                 min-height: 44px;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
             }
 
             .page-a4 {
@@ -269,6 +393,12 @@
             .space-y-6 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 1.35rem;
             }
+
+            .editor-panel {
+                inset: auto 0.5rem 0.5rem 0.5rem;
+                max-height: min(82vh, 720px);
+                overflow: auto;
+            }
         }
 
         /* Estilos específicos para PDF/Impresión */
@@ -295,6 +425,9 @@
             .no-print {
                 display: none !important;
             }
+            .golden-block.has-photo {
+                background: #333 !important;
+            }
             * {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
@@ -306,6 +439,37 @@
 
     <!-- Botón de Exportación -->
     <div class="no-print export-toolbar">
+        <button onclick="saveChanges()" class="bg-gold-dark hover:bg-[#7d6846] text-white font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+                <path d="M17 21v-8H7v8"></path>
+                <path d="M7 3v5h8"></path>
+            </svg>
+            Guardar
+        </button>
+        <button onclick="openPanel('experience')" class="bg-white hover:bg-gray-100 text-cvdark font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+            </svg>
+            Experiencia
+        </button>
+        <button onclick="openPanel('section')" class="bg-white hover:bg-gray-100 text-cvdark font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16"></path>
+                <path d="M4 12h10"></path>
+                <path d="M4 18h16"></path>
+            </svg>
+            Sección
+        </button>
+        <button onclick="document.getElementById('photo-input').click()" class="bg-white hover:bg-gray-100 text-cvdark font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                <circle cx="9" cy="9" r="2"></circle>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+            </svg>
+            Foto
+        </button>
         <button onclick="window.print()" class="bg-cvdark hover:bg-black text-white font-medium py-3 px-6 rounded shadow-lg transition-all flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -329,6 +493,48 @@
             Editar aquí
         </button>
     </div>
+    <input id="photo-input" class="no-print" type="file" accept="image/*" hidden>
+
+    <div id="editor-panel" class="editor-panel no-print" hidden>
+        <h3 id="panel-title">Añadir contenido</h3>
+
+        <form id="experience-form" hidden>
+            <label>Empresa
+                <input name="company" autocomplete="organization" required>
+            </label>
+            <label>Puesto
+                <input name="role" required>
+            </label>
+            <label>Fecha
+                <input name="date" placeholder="01/2024 - Actual" required>
+            </label>
+            <label>Lugar
+                <input name="place" placeholder="Granada, GRANADA">
+            </label>
+            <label>Tareas, una por línea
+                <textarea name="tasks" placeholder="Atención a clientes&#10;Gestión de documentación"></textarea>
+            </label>
+            <div class="editor-actions">
+                <button class="secondary" type="button" onclick="closePanel()">Cancelar</button>
+                <button class="primary" type="submit">Añadir</button>
+            </div>
+        </form>
+
+        <form id="section-form" hidden>
+            <label>Título
+                <input name="title" placeholder="IDIOMAS" required>
+            </label>
+            <label>Contenido, una línea por punto
+                <textarea name="items" placeholder="Inglés básico&#10;Carnet de conducir B" required></textarea>
+            </label>
+            <div class="editor-actions">
+                <button class="secondary" type="button" onclick="closePanel()">Cancelar</button>
+                <button class="primary" type="submit">Añadir</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast" class="toast no-print" hidden></div>
 
     <!-- Documento A4 -->
     <div class="page-a4">
@@ -338,10 +544,11 @@
             
             <!-- Bloque Dorado Superior -->
             <div class="golden-block w-full aspect-square relative flex items-center justify-center mb-10">
+                <img id="cv-photo" class="cv-photo" alt="Foto de Rosa">
                 <!-- Rombo Blanco -->
-                <div class="absolute w-[60%] h-[60%] border border-white rotate-45"></div>
+                <div class="monogram absolute w-[60%] h-[60%] border border-white rotate-45"></div>
                 <!-- Letras -->
-                <div class="absolute inset-0 flex items-center justify-center">
+                <div class="monogram absolute inset-0 flex items-center justify-center">
                     <span class="text-white font-light text-[2.5rem] transform -translate-x-3 -translate-y-3">R</span>
                     <span class="text-white font-light text-[2.5rem] transform translate-x-3 translate-y-3">C</span>
                 </div>
@@ -444,7 +651,7 @@
             <div>
                 <h2 class="text-[0.9rem] text-cvdark font-medium tracking-wide mb-4">EXPERIENCIA</h2>
                 
-                <div class="space-y-6">
+                <div id="experience-list" class="space-y-6">
                     <!-- Tribeca -->
                     <div class="text-[0.8rem]">
                         <p class="mb-1"><span class="italic font-medium text-cvdark">Tribeca Turística, S.L.</span> - Conserje de noche</p>
@@ -492,13 +699,23 @@
             </div>
             
             <!-- Línea final decorativa (igual a la imagen) -->
+            <div id="custom-sections" class="custom-sections"></div>
             <div class="border-t border-gray-300 w-full mt-6 mb-2"></div>
 
         </div>
     </div>
 
     <script>
-        const editableSelector = '.page-a4 h1, .page-a4 h2, .page-a4 p, .page-a4 li';
+        const saveKey = 'rosa-cv-page-v2';
+        const editableSelector = '.page-a4 h1, .page-a4 h2, .page-a4 p, .page-a4 li, .page-a4 .leading-tight';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            document.getElementById('experience-form').addEventListener('submit', addExperience);
+            document.getElementById('section-form').addEventListener('submit', addSection);
+            document.getElementById('photo-input').addEventListener('change', handlePhotoUpload);
+            document.addEventListener('paste', pastePlainText);
+        });
 
         function setEditableState(enabled) {
             document.body.classList.toggle('edit-mode', enabled);
@@ -512,16 +729,161 @@
             setEditableState(!document.body.classList.contains('edit-mode'));
         }
 
+        function openPanel(type) {
+            const panel = document.getElementById('editor-panel');
+            const experienceForm = document.getElementById('experience-form');
+            const sectionForm = document.getElementById('section-form');
+            const title = document.getElementById('panel-title');
+
+            experienceForm.hidden = type !== 'experience';
+            sectionForm.hidden = type !== 'section';
+            title.textContent = type === 'experience' ? 'Añadir experiencia' : 'Añadir sección';
+            panel.hidden = false;
+
+            const firstInput = panel.querySelector('form:not([hidden]) input');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }
+
+        function closePanel() {
+            document.getElementById('editor-panel').hidden = true;
+        }
+
+        function addExperience(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const data = new FormData(form);
+            const company = cleanText(data.get('company'));
+            const role = cleanText(data.get('role'));
+            const date = cleanText(data.get('date'));
+            const place = cleanText(data.get('place'));
+            const tasks = splitLines(data.get('tasks'));
+
+            const item = document.createElement('div');
+            item.className = 'text-[0.8rem]';
+            item.innerHTML = `
+                <p class="mb-1"><span class="italic font-medium text-cvdark">${escapeHtml(company)}</span> - ${escapeHtml(role)}</p>
+                <p class="text-gray-400 mb-2">${escapeHtml(place ? `${place} | ${date}` : date)}</p>
+                ${tasks.length ? `<ul class="list-disc list-inside space-y-1 ml-1 marker:text-gray-400 leading-relaxed">${tasks.map((task) => `<li>${escapeHtml(task)}</li>`).join('')}</ul>` : ''}
+            `;
+
+            document.getElementById('experience-list').prepend(item);
+            form.reset();
+            closePanel();
+            setEditableState(document.body.classList.contains('edit-mode'));
+            saveChanges('Experiencia añadida');
+        }
+
+        function addSection(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const data = new FormData(form);
+            const title = cleanText(data.get('title')).toUpperCase();
+            const items = splitLines(data.get('items'));
+            const section = document.createElement('div');
+            section.className = 'custom-section mb-8';
+            section.innerHTML = `
+                <div class="border-t border-gray-300 w-full mb-6"></div>
+                <h2 class="text-[0.9rem] text-cvdark font-medium tracking-wide mb-4">${escapeHtml(title)}</h2>
+                <ul class="list-disc list-inside text-[0.8rem] space-y-1 ml-1 marker:text-gray-400 leading-relaxed">
+                    ${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+                </ul>
+            `;
+
+            document.getElementById('custom-sections').appendChild(section);
+            form.reset();
+            closePanel();
+            setEditableState(document.body.classList.contains('edit-mode'));
+            saveChanges('Sección añadida');
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.currentTarget.files[0];
+            if (!file) {
+                return;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Elige una imagen');
+                event.currentTarget.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => resizePhoto(reader.result);
+            reader.readAsDataURL(file);
+        }
+
+        function resizePhoto(dataUrl) {
+            const image = new Image();
+            image.onload = () => {
+                const size = 900;
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                const sourceSize = Math.min(image.width, image.height);
+                const sourceX = (image.width - sourceSize) / 2;
+                const sourceY = (image.height - sourceSize) / 2;
+                canvas.width = size;
+                canvas.height = size;
+                context.drawImage(image, sourceX, sourceY, sourceSize, sourceSize, 0, 0, size, size);
+                setPhoto(canvas.toDataURL('image/jpeg', 0.86));
+                saveChanges('Foto añadida');
+            };
+            image.src = dataUrl;
+        }
+
+        function setPhoto(dataUrl) {
+            const block = document.querySelector('.golden-block');
+            const photo = document.getElementById('cv-photo');
+            photo.src = dataUrl;
+            block.classList.add('has-photo');
+        }
+
+        function saveChanges(message = 'Cambios guardados') {
+            localStorage.setItem(saveKey, getCleanPageHtml());
+            showToast(message);
+        }
+
+        function loadSavedState() {
+            const savedPage = localStorage.getItem(saveKey);
+            if (!savedPage) {
+                return;
+            }
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(savedPage, 'text/html');
+            const savedElement = doc.querySelector('.page-a4');
+            const currentElement = document.querySelector('.page-a4');
+            if (savedElement && currentElement) {
+                currentElement.replaceWith(savedElement);
+            }
+        }
+
+        function getCleanPageHtml() {
+            const page = document.querySelector('.page-a4').cloneNode(true);
+            page.querySelectorAll('[contenteditable]').forEach((element) => element.removeAttribute('contenteditable'));
+            return page.outerHTML;
+        }
+
         function downloadEditableHtml() {
             const clone = document.documentElement.cloneNode(true);
+            const clonePage = clone.querySelector('.page-a4');
+            if (clonePage) {
+                clonePage.outerHTML = getCleanPageHtml();
+            }
             clone.querySelectorAll('.no-print').forEach((element) => element.remove());
             clone.querySelectorAll('[contenteditable]').forEach((element) => element.removeAttribute('contenteditable'));
             clone.querySelector('body')?.classList.remove('edit-mode');
-            clone.querySelectorAll('script').forEach((script) => {
-                if (script.textContent.includes('downloadEditableHtml')) {
-                    script.remove();
-                }
-            });
+            clone.querySelectorAll('script').forEach((script) => script.remove());
 
             const html = '<!DOCTYPE html>\n' + clone.outerHTML;
             const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -531,6 +893,47 @@
             link.download = 'cv_rosa_editable.html';
             link.click();
             URL.revokeObjectURL(url);
+        }
+
+        function pastePlainText(event) {
+            const target = event.target;
+            if (!target || target.getAttribute('contenteditable') !== 'true') {
+                return;
+            }
+
+            event.preventDefault();
+            const text = event.clipboardData.getData('text/plain');
+            document.execCommand('insertText', false, text);
+        }
+
+        function splitLines(value) {
+            return String(value || '')
+                .split('\n')
+                .map((line) => cleanText(line))
+                .filter(Boolean);
+        }
+
+        function cleanText(value) {
+            return String(value || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.hidden = false;
+            window.clearTimeout(showToast.timeout);
+            showToast.timeout = window.setTimeout(() => {
+                toast.hidden = true;
+            }, 2200);
         }
     </script>
 </body>
